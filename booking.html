@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booking</title>
   <link rel="stylesheet" href="styles/global.css">
+  <script src="scripts/booking.js" defer></script>
 </head>
 <body class="booking-page">
   <main class="booking-container">
@@ -16,19 +17,19 @@
       <form id="form_personalInfo" class="booking-form">
         <div class="form-group">
           <label for="name">Name-Surname:</label>
-          <input type="text" id="name" placeholder="name-surname">
+          <input type="text" id="name" name="name" placeholder="name-surname">
         </div>
         <div class="form-group">
           <label for="contact">Contact Number:</label>
-          <input type="text" id="contact" placeholder="contact-number">
+          <input type="text" id="contact" name="contact" placeholder="contact-number">
         </div>
         <div class="form-group">
           <label for="email">Email:</label>
-          <input type="text" id="email" placeholder="email">
+          <input type="email" id="email" name="email" placeholder="email">
         </div>
         <div class="form-group">
           <label for="age">Age:</label>
-          <input type="number" id="age" placeholder="age">
+          <input type="number" id="age" name="age" placeholder="age" min="15" max="100">
         </div>
       </form>
     </section>
@@ -38,7 +39,8 @@
       <form id="form_reservation" class="booking-form">
         <div class="form-group">
           <label for="list_workouts">Choose a workout session</label>
-          <select id="list_workouts" name="Workout Session" size="1">
+          <select id="list_workouts" name="workout" size="1">
+            <option value="">-- Please select --</option>
             <option value="boxing">Boxing</option>
             <option value="yoga">Yoga</option>
             <option value="swimming">Swimming</option>
@@ -47,15 +49,16 @@
         </div>
         <div class="form-group">
           <label for="list_date">Choose your workout date</label>
-          <input type="date" placeholder="date">
+          <input type="date" id="list_date" name="date" placeholder="date">
         </div>
         <div class="form-group">
           <label for="list_time">Choose a period</label>
-          <select id="list_time" name="Workout Session" size="1">
-            <option>09:00–10:30</option>
-            <option>10:30–12:00</option>
-            <option>13:00–14:30</option>
-            <option>16:00–17:30</option>
+          <select id="list_time" name="time" size="1">
+            <option value="">-- Please select --</option>
+            <option value="09:00–10:30">09:00–10:30</option>
+            <option value="10:30–12:00">10:30–12:00</option>
+            <option value="13:00–14:30">13:00–14:30</option>
+            <option value="16:00–17:30">16:00–17:30</option>
           </select>
         </div>
 
@@ -88,6 +91,7 @@
             ข้าพเจ้ายืนยันว่าข้อมูลที่กรอกเป็นความจริง และเข้าใจว่าการส่งแบบฟอร์มนี้ยังไม่ถือเป็นการยืนยันสิทธิ์เข้าเรียน
           </label>
         </div>
+        <button type="submit" class="submit-button">Submit Form</button>
       </form>
     </section>
   </main>
